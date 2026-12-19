@@ -28,7 +28,7 @@ import {
   zonedTimeToInstant,
 } from "./timezone.js";
 import { InputError } from "./convert.js";
-import { CROSSTIME_LINKS, buildPlannerLink } from "./links.js";
+import { CROSSTIME_LINKS, buildPlannerLink, withSource } from "./links.js";
 
 export interface WorkingHours {
   start: string;
@@ -418,7 +418,7 @@ function googleCalendarUrl(startMs: number, endMs: number, ps: Participant[]): s
         const s = zonedParts(startMs, p.loc.timezone);
         return `${p.name}: ${shortDateLabel(s)} ${time12h(s)} ${timeZoneAbbreviation(startMs, p.loc.timezone)}`;
       })
-      .join("\n") + "\n\nPlanned with CrossTime AI: https://crosstime.mesa-nova.com/planner"
+      .join("\n") + "\n\nPlanned with CrossTime AI: " + withSource("https://crosstime.mesa-nova.com/planner")
   );
   return url.toString();
 }

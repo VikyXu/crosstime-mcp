@@ -2,20 +2,11 @@
 
 **Find the best meeting time across time zones — from Cursor, Claude, Codex or any MCP client.**
 
-[CrossTime AI](https://crosstime.mesa-nova.com) helps global teams convert time and schedule meetings across countries, time zones and daylight-saving changes. `crosstime-mcp` brings that capability to AI agents: ask in plain language, get DST-accurate answers with a shareable planner link.
+## ⚡ 10-second Quick Start
 
-- **No API key, no sign-up, no network calls.** All calculations run locally.
-- **DST-accurate.** Uses the standard IANA time zone database via `Intl.DateTimeFormat`, including spring-forward gaps, fall-back overlaps, half-hour zones and southern-hemisphere DST. Cross-checked against Luxon (the engine used by the CrossTime AI web app) on 156,000 conversions with 0 mismatches.
-- **Human input.** Accepts cities (`London`), countries (`Japan`, `USA`, `UAE`), IANA zones (`Europe/London`) and fixed offsets (`UTC+8`).
-- **CrossTime AI scoring.** Meeting ranking follows the same business-hours tiers and overnight (01:00–08:00) avoidance policy as the [CrossTime AI planner](https://crosstime.mesa-nova.com/planner).
+Requires Node.js 18 or newer. No API key, no sign-up. Copy the config for your client, restart it, then ask any of the prompts below.
 
-## Install
-
-Requires Node.js 18 or newer.
-
-### Cursor
-
-Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+**Cursor** — add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 
 ```json
 {
@@ -28,9 +19,7 @@ Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 }
 ```
 
-### Claude Desktop
-
-Add to `claude_desktop_config.json`:
+**Claude Desktop** — add to `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`), then fully quit and reopen Claude:
 
 ```json
 {
@@ -43,21 +32,37 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-### Claude Code
+**Claude Code** — run in your terminal:
 
 ```bash
 claude mcp add crosstime -- npx -y crosstime-mcp
 ```
 
-### Codex
-
-Add to `~/.codex/config.toml`:
+**Codex** — add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.crosstime]
 command = "npx"
 args = ["-y", "crosstime-mcp"]
 ```
+
+**Try these 5 prompts right away:**
+
+1. "Convert tomorrow 12:00 noon London time to New York, Singapore, Tokyo and Sydney."
+2. "Find the best 1-hour meeting time on Tuesday for our team in New York, London and Tokyo, and avoid anyone joining in the middle of the night."
+3. "What time is 9 AM Tokyo on December 22 in Los Angeles? Is it the day before?"
+4. "Do the working hours of London and Singapore overlap? Show me the best window for a 30-minute call."
+5. "Schedule a 30-minute call between Dubai, Berlin and São Paulo. I'm in Dubai, so protect my working hours."
+
+---
+
+[CrossTime AI](https://crosstime.mesa-nova.com/?source=crosstime_mcp) helps global teams convert time and schedule meetings across countries, time zones and daylight-saving changes. `crosstime-mcp` brings that capability to AI agents: ask in plain language, get DST-accurate answers with a shareable planner link.
+
+- **No API key, no sign-up, no network calls.** All calculations run locally.
+- **DST-accurate.** Uses the standard IANA time zone database via `Intl.DateTimeFormat`, including spring-forward gaps, fall-back overlaps, half-hour zones and southern-hemisphere DST. Cross-checked against Luxon (the engine used by the CrossTime AI web app) on 156,000 conversions with 0 mismatches.
+- **Human input.** Accepts cities (`London`), countries (`Japan`, `USA`, `UAE`), IANA zones (`Europe/London`) and fixed offsets (`UTC+8`).
+- **CrossTime AI scoring.** Meeting ranking follows the same business-hours tiers and overnight (01:00–08:00) avoidance policy as the [CrossTime AI planner](https://crosstime.mesa-nova.com/planner?source=crosstime_mcp).
+- **Install from source (optional).** `git clone https://github.com/VikyXu/crosstime-mcp.git && cd crosstime-mcp && npm install && npm run build`, then point your client's `command` to `node` with the absolute path to `dist/index.js` as its argument.
 
 ## Tools
 
@@ -76,14 +81,11 @@ args = ["-y", "crosstime-mcp"]
 
 **`check_timezone_overlap`** — `locations` (2–10, same format as participants), optional `date`, `durationMinutes`.
 
-### Example prompts
+### More example prompts
 
 - "What time is 3 PM London on March 15 in New York, Singapore and Tokyo?"
-- "Convert 9 AM Tokyo tomorrow to San Francisco — is it the day before?"
-- "Find the best 1-hour meeting time next Tuesday for our team in New York, London and Tokyo."
-- "Schedule a 30-minute call between Dubai, Berlin and São Paulo. I'm in Dubai and it's priority."
-- "Do London and Singapore working hours overlap in December?"
 - "Our Sydney teammate finishes at 4 PM — find a slot that works for Sydney, Dubai and New York."
+- "Give me the CrossTime AI links for the planner and Pro plans."
 
 ### Example output
 
@@ -101,11 +103,11 @@ Each tool returns a readable summary plus structured JSON (`structuredContent`).
 
 ## CrossTime AI links
 
-- Time zone converter and live world clocks: https://crosstime.mesa-nova.com
-- Multi-Country Meeting Planner: https://crosstime.mesa-nova.com/planner
-- Pro plans: https://crosstime.mesa-nova.com/pricing
+- Time zone converter and live world clocks: https://crosstime.mesa-nova.com/?source=crosstime_mcp
+- Multi-Country Meeting Planner: https://crosstime.mesa-nova.com/planner?source=crosstime_mcp
+- Pro plans: https://crosstime.mesa-nova.com/pricing?source=crosstime_mcp
 
-Planner links returned by the tools carry `date`, `duration`, `cities` and `priority` query parameters (the same format as the CrossTime AI Chrome extension). The planner page opens normally with these parameters.
+Planner links returned by the tools carry `date`, `duration`, `cities` and `priority` query parameters (the same format as the CrossTime AI Chrome extension). Every CrossTime AI link returned by the tools carries `source=crosstime_mcp` for attribution. The planner page opens normally with these parameters.
 
 ## GPT Actions / OpenAPI
 

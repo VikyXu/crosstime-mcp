@@ -1,6 +1,6 @@
 {
   "name": "crosstime-mcp",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "CrossTime AI MCP server: DST-accurate time zone conversion and best meeting-time finder for global teams. Works with Cursor, Claude, Codex and any MCP client. No API key required.",
   "type": "module",
   "bin": {
@@ -35,7 +35,14 @@
     "codex"
   ],
   "author": "CrossTime AI (MESA Nova Group)",
-  "homepage": "https://crosstime.mesa-nova.com",
+  "homepage": "https://crosstime.mesa-nova.com?source=crosstime_mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VikyXu/crosstime-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VikyXu/crosstime-mcp/issues"
+  },
   "license": "MIT",
   "engines": {
     "node": ">=18"

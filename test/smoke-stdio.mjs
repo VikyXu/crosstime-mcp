@@ -132,11 +132,37 @@ try {
 
   const links = await rpc("tools/call", { name: "get_crosstime_links", arguments: {} });
   log("get_crosstime_links ->", JSON.stringify(links.result.structuredContent));
-  check("links point to live site", () => {
+  check("links point to live site with source=crosstime_mcp", () => {
     const l = links.result.structuredContent;
-    assert.equal(l.converter.url, "https://crosstime.mesa-nova.com");
-    assert.equal(l.planner.url, "https://crosstime.mesa-nova.com/planner");
-    assert.equal(l.pricing.url, "https://crosstime.mesa-nova.com/pricing");
+    assert.equal(l.converter.url, "https://crosstime.mesa-nova.com/?source=crosstime_mcp");
+    assert.equal(l.planner.url, "https://crosstime.mesa-nova.com/planner?source=crosstime_mcp");
+    assert.equal(l.pricing.url, "https://crosstime.mesa-nova.com/pricing?source=crosstime_mcp");
+  });
+
+
+  // Attribution audit: every CrossTime AI URL in every tool response must carry source=crosstime_mcp.
+  const crosstimeUrls = (text) => (text.match(/https:\/\/crosstime\.mesa-nova\.com[^\s"'<>)\]\\]*/g) || []);
+  const untracked = (text) =>
+    crosstimeUrls(text).filter((u) => new URL(u).searchParams.get("source") !== "crosstime_mcp");
+  for (const [name, res] of [
+    ["convert_time", conv],
+    ["convert_time (day shift)", conv2],
+    ["find_best_meeting_times", meet],
+    ["check_timezone_overlap", ov],
+    ["get_crosstime_links", links],
+  ]) {
+    const payload = JSON.stringify(res.result ?? {});
+    const found = crosstimeUrls(payload);
+    check(name + ": returns CrossTime AI link(s), all with source=crosstime_mcp (" + found.length + ")", () => {
+      assert.ok(found.length > 0, "no CrossTime AI URL found");
+      assert.deepEqual(untracked(payload), []);
+    });
+  }
+  const gcal = m?.options?.[0]?.googleCalendarUrl;
+  check("Google Calendar details link carries source=crosstime_mcp", () => {
+    const details = new URL(gcal).searchParams.get("details") || "";
+    assert.ok(crosstimeUrls(details).length > 0);
+    assert.deepEqual(untracked(details), []);
   });
 
   const bad = await rpc("tools/call", { name: "convert_time", arguments: { from: "Atlantis", to: ["London"] } });

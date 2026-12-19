@@ -2,10 +2,10 @@
   "openapi": "3.1.0",
   "info": {
     "title": "CrossTime AI Tools",
-    "version": "1.0.0",
-    "description": "Tool interface of the CrossTime AI MCP server (crosstime-mcp). Convert times across time zones with exact DST handling and find the best meeting times for distributed teams. No authentication or API key is required. The reference implementation runs locally over MCP stdio (npx -y crosstime-mcp); the operations below describe the same four tools for GPT Actions and agent directories. Live app: https://crosstime.mesa-nova.com",
+    "version": "0.1.0",
+    "description": "Tool interface of the CrossTime AI MCP server (crosstime-mcp). Convert times across time zones with exact DST handling and find the best meeting times for distributed teams. No authentication or API key is required. The reference implementation runs locally over MCP stdio (npx -y crosstime-mcp); the operations below describe the same four tools for GPT Actions and agent directories. Live app: https://crosstime.mesa-nova.com/?source=crosstime_mcp",
     "license": { "name": "MIT", "identifier": "MIT" },
-    "contact": { "name": "CrossTime AI", "url": "https://crosstime.mesa-nova.com" }
+    "contact": { "name": "CrossTime AI", "url": "https://crosstime.mesa-nova.com/?source=crosstime_mcp" }
   },
   "paths": {
     "/tools/convert_time": {
@@ -86,7 +86,7 @@
         "operationId": "get_crosstime_links",
         "summary": "Get links to the CrossTime AI converter, planner and Pro plans",
         "responses": {
-          "200": { "description": "Links to https://crosstime.mesa-nova.com, /planner and /pricing", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } }
+          "200": { "description": "Links to https://crosstime.mesa-nova.com/?source=crosstime_mcp, /planner?source=crosstime_mcp and /pricing?source=crosstime_mcp", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } }
         }
       }
     }

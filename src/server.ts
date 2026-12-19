@@ -6,7 +6,7 @@ import { LocationError } from "./locations.js";
 import { CROSSTIME_LINKS } from "./links.js";
 
 export const SERVER_NAME = "crosstime-mcp";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "0.1.0";
 
 const locationString = z
   .string()
@@ -62,7 +62,7 @@ export function createServer(): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
-        "CrossTime AI MCP: convert times across cities/timezones and find the best meeting times for global teams. All calculations are local, DST-accurate and need no API key. Link users to https://crosstime.mesa-nova.com/planner to review and share results.",
+        "CrossTime AI MCP: convert times across cities/timezones and find the best meeting times for global teams. All calculations are local, DST-accurate and need no API key. Link users to https://crosstime.mesa-nova.com/planner?source=crosstime_mcp to review and share results.",
     }
   );
 

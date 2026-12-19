@@ -1,9 +1,19 @@
 export const CROSSTIME_BASE_URL = "https://crosstime.mesa-nova.com";
 
+/** Attribution parameter appended to every CrossTime AI link returned by this server. */
+export const CROSSTIME_SOURCE = "crosstime_mcp";
+
+/** Add `source=crosstime_mcp` to a CrossTime AI URL, preserving any existing query parameters. */
+export function withSource(href: string): string {
+  const url = new URL(href, CROSSTIME_BASE_URL);
+  url.searchParams.set("source", CROSSTIME_SOURCE);
+  return url.toString();
+}
+
 export const CROSSTIME_LINKS = {
-  converter: `${CROSSTIME_BASE_URL}`,
-  planner: `${CROSSTIME_BASE_URL}/planner`,
-  pricing: `${CROSSTIME_BASE_URL}/pricing`,
+  converter: withSource(`${CROSSTIME_BASE_URL}/`),
+  planner: withSource(`${CROSSTIME_BASE_URL}/planner`),
+  pricing: withSource(`${CROSSTIME_BASE_URL}/pricing`),
 } as const;
 
 function slugify(label: string): string {
@@ -34,6 +44,6 @@ export function buildPlannerLink(opts: {
   if (opts.priorityIndex !== undefined && opts.priorityIndex >= 0) {
     url.searchParams.set("priority", String(opts.priorityIndex));
   }
-  url.searchParams.set("source", "crosstime_mcp");
+  url.searchParams.set("source", CROSSTIME_SOURCE);
   return url.toString();
 }

@@ -217,3 +217,27 @@ test("check_timezone_overlap: New York / Tokyo have no working-hours overlap", (
   assert.equal(r.sameDayWorkingHoursOverlap, false);
   assert.equal(r.overlapMinutes, 0);
 });
+
+test("attribution: every CrossTime AI link returned by the tools carries source=crosstime_mcp", async () => {
+  const { CROSSTIME_LINKS, withSource } = await import("../dist/links.js");
+  const { convertTime } = await import("../dist/convert.js");
+  const urls = (v) => JSON.stringify(v).match(/https:\/\/crosstime\.mesa-nova\.com[^"\s\\]*/g) || [];
+  const results = [
+    CROSSTIME_LINKS,
+    convertTime({ from: "London", to: ["New York"], date: "2026-12-22", time: "12:00" }),
+    findBestMeetingTimes({ participants: ["New York", "London", "Tokyo"], date: "2026-12-22" }),
+    checkTimezoneOverlap({ locations: ["London", "New York"], date: "2026-12-22" }),
+    checkTimezoneOverlap({ locations: ["New York", "Tokyo"], date: "2026-12-22" }),
+  ];
+  for (const r of results) {
+    const found = urls(r);
+    assert.ok(found.length > 0);
+    for (const u of found) assert.equal(new URL(u).searchParams.get("source"), "crosstime_mcp", u);
+  }
+  const meet = findBestMeetingTimes({ participants: ["New York", "London"], date: "2026-12-22" });
+  const details = new URL(meet.options[0].googleCalendarUrl).searchParams.get("details");
+  const g = urls(details);
+  assert.ok(g.length > 0);
+  for (const u of g) assert.equal(new URL(u).searchParams.get("source"), "crosstime_mcp", u);
+  assert.equal(withSource("https://crosstime.mesa-nova.com/planner?date=2026-12-22"), "https://crosstime.mesa-nova.com/planner?date=2026-12-22&source=crosstime_mcp");
+});
