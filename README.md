@@ -1,6 +1,6 @@
 # CrossTime AI MCP Server
 
-[![Glama](https://glama.ai/mcp/servers/VikyXu/crosstime-mcp/badge.svg)](https://glama.ai/mcp/servers/VikyXu/crosstime-mcp)
+[![Glama](https://glama.ai/mcp/servers/VikyXu/crosstime-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VikyXu/crosstime-mcp)
 
 **Find the best meeting time across time zones — from Cursor, Claude, Codex or any MCP client.**
 
