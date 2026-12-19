@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.VikyXu/crosstime-mcp",
+  "description": "DST-accurate time zone conversion, best meeting-time finder and working-hours overlap checks for global teams.",
+  "version": "0.1.0",
+  "websiteUrl": "https://crosstime.mesa-nova.com?source=crosstime_mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "crosstime-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/VikyXu/crosstime-mcp",
+    "source": "github"
+  }
+}

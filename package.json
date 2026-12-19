@@ -1,5 +1,6 @@
 {
   "name": "crosstime-mcp",
+  "mcpName": "io.github.VikyXu/crosstime-mcp",
   "version": "0.1.0",
   "description": "CrossTime AI MCP server: DST-accurate time zone conversion and best meeting-time finder for global teams. Works with Cursor, Claude, Codex and any MCP client. No API key required.",
   "type": "module",
@@ -11,7 +12,8 @@
     "dist",
     "README.md",
     "LICENSE",
-    "openapi.json"
+    "openapi.json",
+    "server.json"
   ],
   "scripts": {
     "build": "tsc && chmod +x dist/index.js",
