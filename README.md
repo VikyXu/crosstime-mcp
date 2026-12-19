@@ -111,6 +111,10 @@ Each tool returns a readable summary plus structured JSON (`structuredContent`).
 
 Planner links returned by the tools carry `date`, `duration`, `cities` and `priority` query parameters (the same format as the CrossTime AI Chrome extension). Every CrossTime AI link returned by the tools carries `source=crosstime_mcp` for attribution. The planner page opens normally with these parameters.
 
+## Guides
+
+- [Scheduling across New York, London and Singapore: why there's no shared 9–5 window, and how to pick the least painful slot](./docs/global-timezone-meeting-guide.md)
+
 ## GPT Actions / OpenAPI
 
 [`openapi.json`](./openapi.json) describes the same four tools as an OpenAPI 3.1 interface for GPT Actions and agent directories.
