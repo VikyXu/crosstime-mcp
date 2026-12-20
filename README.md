@@ -1,5 +1,7 @@
 # CrossTime AI MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vikyxu-crosstime-mcp-78ae43d0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vikyxu-crosstime-mcp-78ae43d0)
+
 [![Glama](https://glama.ai/mcp/servers/VikyXu/crosstime-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VikyXu/crosstime-mcp)
 
 **Find the best meeting time across time zones — from Cursor, Claude, Codex or any MCP client.**
